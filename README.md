@@ -1,3 +1,4 @@
+
 <h1 align='center'> Multi-Agent Debate with Memory Masking</h1>
 
 <p align='center'>
@@ -193,4 +194,6 @@ Upload this project folder to Colab or Drive and open the notebook there. Clonin
 The paper's agent is Qwen2.5-7B-Instruct in bfloat16 with up to 24064 new tokens, 100 GSM8K items, and seeds 41–45. The notebook defaults to 100 items, seed 42, temperature 1.0, top-p 1.0, 3 agents, 2 rounds, 6 self-consistency paths, and a 768-token generation cap. Change `SEEDS` in the notebook to add 41 and 43–45.
 
 Before the GPU job, the notebook runs `python -m unittest tests.test_methods`. Those tests cover answer parsing, majority vote, both masking rules, and a tiny random Qwen2 generate path. They do not download a model and they do not produce benchmark scores.
+
+# DebateGuard-AI
 
