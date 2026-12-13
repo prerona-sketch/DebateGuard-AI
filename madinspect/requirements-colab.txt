@@ -1,0 +1,12 @@
+# Colab already provides a CUDA build of torch. Do not pip-install torch here.
+transformers>=4.46.0
+accelerate>=0.34.0
+bitsandbytes>=0.43.0
+pyyaml
+tqdm
+numpy
+regex
+sympy
+matplotlib
+sentencepiece
+protobuf

@@ -1,0 +1,11 @@
+# CPU reproduction of MAD-M2. The authors' requirements.txt pins vLLM,
+# which needs a CUDA GPU and does not support this Python version.
+torch
+transformers
+pyyaml
+tqdm
+numpy
+regex
+sympy
+matplotlib
+huggingface_hub

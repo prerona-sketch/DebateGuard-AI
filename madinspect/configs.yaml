@@ -1,0 +1,61 @@
+llm_configs:
+  general_configs:
+    max_token_length: 24064
+    temperature: 1
+    top_p: 1
+  qwen2.5-7b:
+    model: "Qwen/Qwen2.5-7B-Instruct"
+    model_path: null
+  qwen2.5-math-7b:
+    model: "Qwen/Qwen2.5-Math-7B-Instruct"
+    model_path: null
+    max_token_length: 4096
+    temperature: 0.2
+  qwq-32b:
+    model: "Qwen/QWQ-32B-Instruct"
+    model_path: null
+  deepseek-math-7b:
+    model: "deepseek-ai/deepseek-math-7b-instruct"
+    model_path: null
+    max_token_length: 4096
+  # Same family as the paper's Qwen2.5-7B-Instruct agent, small enough for CPU.
+  # Temperature 1.0 and top_p 1.0 match Appendix D.5. max_new_tokens is a CPU cap
+  # (the paper allows up to 24064). Perplexity masking is unchanged.
+  qwen2.5-0.5b:
+    model: "Qwen/Qwen2.5-0.5B-Instruct"
+    model_path: "C:/Users/hansi/.cache/mad-mm/Qwen2.5-0.5B-Instruct"
+    backend: hf
+    device: cpu
+    torch_dtype: float32
+    max_token_length: 2048
+    max_new_tokens: 384
+    temperature: 1
+    top_p: 1
+    batch_size: 4
+    quantize_dynamic: false
+  # Colab GPU profiles. The notebook picks one from free GPU memory.
+  # Temperature 1.0 and top_p 1.0 match Appendix D. max_new_tokens is a session cap.
+  qwen2.5-7b-colab:
+    model: "Qwen/Qwen2.5-7B-Instruct"
+    model_path: null
+    backend: hf
+    device: cuda
+    torch_dtype: float16
+    max_token_length: 4096
+    max_new_tokens: 768
+    temperature: 1
+    top_p: 1
+    batch_size: 2
+    load_in_4bit: false
+  qwen2.5-7b-colab-4bit:
+    model: "Qwen/Qwen2.5-7B-Instruct"
+    model_path: null
+    backend: hf
+    device: cuda
+    torch_dtype: float16
+    max_token_length: 4096
+    max_new_tokens: 768
+    temperature: 1
+    top_p: 1
+    batch_size: 4
+    load_in_4bit: true

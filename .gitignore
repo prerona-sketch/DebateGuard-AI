@@ -1,0 +1,6 @@
+
+*.zip
+__pycache__/
+code_for_check.txt
+q1046*.txt
+.env
