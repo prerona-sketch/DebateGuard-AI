@@ -75,7 +75,8 @@ page = st.sidebar.radio(
         "Debate Inspector",
         "Consensus Analysis",
         "Memory Inspector",
-	"Failure Analysis",
+	    "Failure Analysis",
+        "Debate Impact"
     ],
 )
 
