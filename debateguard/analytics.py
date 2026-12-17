@@ -220,14 +220,36 @@ def get_failure_analysis(data):
         log = result.get("detailed_log") or {}
         rounds = []
         previous_answers = {}
-
+        mask_history = result.get("mask_history", [])
         for round_data in log.get("rounds", []):
 
             agents = []
 
             for index, agent in enumerate(round_data.get("agents", [])):
+                mask_decision = None
 
-                answer = agent.get("response", {}).get("answer")
+                round_number = round_data.get("round")
+
+                if (
+                    isinstance(round_number, int)
+                    and round_number - 1 < len(mask_history)
+                ):
+                    round_mask = mask_history[round_number - 1]
+
+                    if (
+                        isinstance(round_mask, list)
+                        and index < len(round_mask)
+                        and isinstance(round_mask[index], bool)
+                    ):
+                        mask_decision = round_mask[index]
+                response = agent.get("response", {})
+
+                if isinstance(response, dict):
+                    answer = response.get("answer", "")
+                    reasoning = response.get("think", "")
+                else:
+                    answer = str(response)
+                    reasoning = ""
                 agent_name = f"Agent {index + 1}"
 
                 changed = (
@@ -239,9 +261,10 @@ def get_failure_analysis(data):
                 agents.append({
                     "Agent": agent_name,
                     "Answer": answer,
-		    "Reasoning": agent.get("response", 			{}).get("think", ""),
+                    "Reasoning": reasoning,
                     "Changed Answer": changed,
                     "Perplexity": agent.get("perplexity"),
+                    "Mask Decision": mask_decision,
                 })
 
                 previous_answers[agent_name] = answer

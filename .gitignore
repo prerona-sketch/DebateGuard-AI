@@ -1,6 +1,17 @@
 
 *.zip
 __pycache__/
+*.py[cod]
 code_for_check.txt
 q1046*.txt
 .env
+.venv/
+.streamlit/secrets.toml
+
+# Generated debate data and user histories
+data/live_debates/
+data/leaderboard.json
+
+# Temporary test files
+test_image.py
+tts_test.wav
