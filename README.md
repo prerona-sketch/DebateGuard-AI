@@ -178,8 +178,7 @@ Open the local URL displayed in your terminal to access the dashboard.
 ## 🎥 Demo
 
 **Demo Video:**  
-[Watch the DebateGuard-AI Demo](https://docs.google.com/videos/d/13rJ9iKTxSxsTlCz-R95dhM7wEqT8fKW9tABB2tCmi0k/play?usp=sharing)
-
+[Watch the DebateGuard-AI Demo](https://drive.google.com/file/d/1t8wOYqtfxRmH73oC4-mmLGRr_UwOvPCU/view?usp=sharing)
 **GitHub Repository:**  
 https://github.com/prerona-sketch/DebateGuard-AI
 
